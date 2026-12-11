@@ -181,6 +181,7 @@ namespace LegendOfMortalMod
             if (name == null)
                 return;
             OptionUnlock.ScriptLoaded(luaString);
+            OptionEffects.ScriptLoaded(luaString);
             StorySave.ScriptLoaded(ref luaString, name);
             StoryFlags.ScriptLoaded(luaString);
         }
@@ -191,6 +192,7 @@ namespace LegendOfMortalMod
         public static void OptionUpdated(NormalOptionButton __instance)
         {
             OptionUnlock.RowUpdated(__instance);
+            OptionEffects.RowUpdated(__instance, "_text");
         }
 
         // 議題、走訪這類選單會把條件不滿足的選項整列藏起來，見 OptionUnlock.DrawHidden
@@ -199,6 +201,7 @@ namespace LegendOfMortalMod
         public static void BreakOptionUpdated(BreakOptionButton __instance)
         {
             OptionUnlock.BreakRowUpdated(__instance);
+            OptionEffects.RowUpdated(__instance, "_titleText");
         }
 
         // 存檔備註，見 SaveSlots

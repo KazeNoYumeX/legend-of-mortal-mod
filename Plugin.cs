@@ -126,7 +126,7 @@ namespace LegendOfMortalMod
         private float _speed = 2;
         private string _speedInput = "2";
         private Rect _windowRect;
-        private static readonly LeanLocalizationResolver Locale = new();
+        internal static readonly LeanLocalizationResolver Locale = new();
         public static Plugin Instance { get; private set; }
         internal static ManualLogSource Log { get; private set; }
 
@@ -434,6 +434,7 @@ namespace LegendOfMortalMod
                     && StoryFlags.Enabled
                     && _diceButtons
                     && OptionUnlock.Enabled
+                    && OptionEffects.Enabled
                     && PinballScore.Enabled
                     && _storySaveAnywhere.Value;
                 if (GUILayout.Toggle(all, "以下全部開啟") != all)
@@ -442,6 +443,7 @@ namespace LegendOfMortalMod
                         StoryFlags.Enabled =
                         _diceButtons =
                         OptionUnlock.Enabled =
+                        OptionEffects.Enabled =
                         PinballScore.Enabled =
                         _storySaveAnywhere.Value =
                             !all;
@@ -451,6 +453,7 @@ namespace LegendOfMortalMod
                 StoryFlags.Enabled = GUILayout.Toggle(StoryFlags.Enabled, "顯示本段劇情旗標（判定寫進回想）");
                 _diceButtons = GUILayout.Toggle(_diceButtons, "骰子畫面顯示指定按鈕");
                 OptionUnlock.Enabled = GUILayout.Toggle(OptionUnlock.Enabled, "快速解鎖事件/選項/分支判定");
+                OptionEffects.Enabled = GUILayout.Toggle(OptionEffects.Enabled, "顯示選項影響");
                 PinballScore.Enabled = GUILayout.Toggle(PinballScore.Enabled, "彈珠台可改總分");
                 _storySaveAnywhere.Value = GUILayout.Toggle(_storySaveAnywhere.Value, "劇情中隨時存檔");
                 SaveSlots.Enabled = _saveFeatures.Value = GUILayout.Toggle(_saveFeatures.Value, "存檔備註");

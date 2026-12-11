@@ -1,8 +1,8 @@
 # Third-party notices
 
-`Features/BattleResult.cs`, `Features/DiceControl.cs`, `Features/RoundControl.cs` and `Features/StorySave.cs` contain code adapted from
+`Features/BattleResult.cs`, `Features/DiceControl.cs`, `Features/OptionEffects.cs`, `Features/RoundControl.cs` and `Features/StorySave.cs` contain code adapted from
 [zhaohuo-system](https://github.com/Toufff/zhaohuo-system) (`CombatResult.cs`, `GameAdapter.cs`,
-`NativeDicePresenter.cs`, `RoundSkip.cs`, `RoundUnlimited.cs`, `SegmentSaves.cs`), used under the following license:
+`LuaOptions.cs`, `NativeDicePresenter.cs`, `RoundSkip.cs`, `RoundUnlimited.cs`, `SegmentSaves.cs`), used under the following license:
 
 ```
 MIT License
