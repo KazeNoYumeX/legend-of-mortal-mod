@@ -29,6 +29,9 @@ namespace LegendOfMortalMod.Features
         private static string[] _scene;
         private static string[] _restore;
 
+        // 劇情背景變數 ViewName 的預設值，沒有這個背景；讀檔後還沒有腳本設定背景時就是它，補上去 LoadView 會卡住
+        private const string UnsetView = "town";
+
         // A story script's name from the Lua chunk the game loads, or null for inline chunks (tmp…), which run inside
         // a script and keep its copy
         public static string ScriptName(string friendlyName)
@@ -117,6 +120,8 @@ namespace LegendOfMortalMod.Features
         {
             _roundCheck = true;
             string[] scene = Scene.Select(name => SlotData.Get(slot, name)).ToArray();
+            if (scene[0] == UnsetView)
+                scene[0] = "";
             _restore = scene[0].Length > 0 || scene[1].Length > 0 ? scene : null;
         }
 
@@ -124,9 +129,10 @@ namespace LegendOfMortalMod.Features
         {
             FlowchartPlaceholder flowcharts = UnityEngine.Object.FindObjectOfType<FlowchartPlaceholder>();
             Traverse sound = Traverse.Create(SoundManager.Instance);
+            string view = flowcharts?.view?.GetStringVariable("ViewName") ?? "";
             return new[]
             {
-                flowcharts?.view?.GetStringVariable("ViewName") ?? "",
+                view == UnsetView ? "" : view,
                 sound.Field("_currentMusic").GetValue<string>() ?? "",
                 sound.Field("_currentEnvSound").GetValue<string>() ?? "",
             };
