@@ -12,7 +12,7 @@ using UnityEngine.UI;
 namespace LegendOfMortalMod.Features
 {
     // 顯示選項影響：劇情腳本載入時找出每個選項分支裡的 statmodifymanager 呼叫，選單出現時接在選項文字後面，
-    // 例如「（心相 +3、龍湘 好感 +2、旗標×2）」。只讀腳本文字，不執行；選項分支裡另一個判定之下的效果不一定
+    // 例如「（心相 +3、龍湘 好感 +2、M40032（備註）= 1）」。只讀腳本文字，不執行；選項分支裡另一個判定之下的效果不一定
     // 發生，合在「可能：…」裡。
     // 寫法參考 Toufff/zhaohuo-system 的 LuaOptions（MIT），見 THIRD-PARTY-NOTICES.md
     internal static class OptionEffects
@@ -239,7 +239,7 @@ namespace LegendOfMortalMod.Features
             return null;
         }
 
-        // 一定發生的數值、好感、物品、天賦逐項列出，旗標只算個數；判定之下的合成一段「可能：…」。
+        // 一定發生的逐項列出，旗標排在數值、好感、物品、天賦後面；判定之下的合成一段「可能：…」。
         // 有些選項的判定之下有十幾項，太多就截短，免得蓋掉整個選單
         private static string Hint(List<Effect> effects)
         {
@@ -254,21 +254,13 @@ namespace LegendOfMortalMod.Features
 
         private static List<string> Parts(IEnumerable<Effect> effects)
         {
-            List<string> parts = new();
-            int flags = 0;
-            foreach (Effect effect in effects)
-            {
-                if (effect.Api is "AddFlag" or "SetFlag")
-                    flags++;
-                else if (Describe(effect.Api, effect.Key, effect.Value, effect.About) is string text)
-                    parts.Add(text);
-            }
-            parts = parts.Distinct().ToList();
-            if (parts.Count > MaxParts)
-                parts = parts.Take(MaxParts).Append("…").ToList();
-            if (flags > 0)
-                parts.Add($"旗標×{flags}");
-            return parts;
+            List<string> parts = effects
+                .OrderBy(effect => effect.Api is "AddFlag" or "SetFlag")
+                .Select(effect => Describe(effect.Api, effect.Key, effect.Value, effect.About))
+                .Where(text => text != null)
+                .Distinct()
+                .ToList();
+            return parts.Count > MaxParts ? parts.Take(MaxParts).Append("…").ToList() : parts;
         }
 
         private static string Describe(string api, string key, int value, bool about)
@@ -294,6 +286,10 @@ namespace LegendOfMortalMod.Features
                     return Change(Item(ItemDatabase.Instance?.Special, key), value, true);
                 case "AddTalent":
                     return Change("天賦 " + Talent(key), value);
+                case "AddFlag":
+                    return $"{FlagName(key)} {(value >= 0 ? "+" : "")}{value}";
+                case "SetFlag":
+                    return $"{FlagName(key)} = {value}";
                 default:
                     return null;
             }
@@ -346,6 +342,10 @@ namespace LegendOfMortalMod.Features
             }
             return names.TryGetValue(key, out string name) ? name : key;
         }
+
+        // 和「顯示本段劇情旗標」一樣：名稱加上備註的第一行
+        private static string FlagName(string id) =>
+            MissionManagerData.Instance?.GetFlag(id) is FlagData flag ? GameText.Flag(flag) : id;
 
         private static string Item(ItemDataCollection items, string id)
         {
