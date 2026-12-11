@@ -37,8 +37,6 @@ namespace LegendOfMortalMod
         private ConfigEntry<bool> _blockMenuClicks;
         private ConfigEntry<bool> _storySaveAnywhere;
         private ConfigEntry<bool> _saveFeatures;
-        private ConfigEntry<int> _saveSlots;
-        private string _saveSlotsInput;
         private float _guiScale = 1;
 
         // Invisible uGUI panel under the menu window, so clicks on the menu don't reach the game UI behind it
@@ -162,17 +160,9 @@ namespace LegendOfMortalMod
                 "LegendOfMortalMod",
                 "SaveFeatures",
                 false,
-                "Save notes and the manual save slot count; off shows the game's 20 slots without notes. Off by default: 趙活系統 (ZhaoHuoSystem) has its own notes and slot count, and both on at once show two sets of notes and rebuild the slots twice"
+                "Save notes on the load and save pages. Off by default: 趙活系統 (ZhaoHuoSystem) has its own notes, and both on at once show two sets of notes"
             );
             SaveSlots.Enabled = _saveFeatures.Value;
-            _saveSlots = Config.Bind(
-                "LegendOfMortalMod",
-                "SaveSlots",
-                40,
-                $"Manual save slots on the load and save pages, {SaveSlots.Min}-{SaveSlots.Max} (the game has 20)"
-            );
-            SaveSlots.Count = Mathf.Clamp(_saveSlots.Value, SaveSlots.Min, SaveSlots.Max);
-            _saveSlotsInput = SaveSlots.Count.ToString();
 
             _harmony = Harmony.CreateAndPatchAll(typeof(Patch));
             SceneManager.activeSceneChanged += OnSceneChanged;
@@ -463,7 +453,7 @@ namespace LegendOfMortalMod
                 OptionUnlock.Enabled = GUILayout.Toggle(OptionUnlock.Enabled, "快速解鎖事件/選項/分支判定");
                 PinballScore.Enabled = GUILayout.Toggle(PinballScore.Enabled, "彈珠台可改總分");
                 _storySaveAnywhere.Value = GUILayout.Toggle(_storySaveAnywhere.Value, "劇情中隨時存檔");
-                DrawSaveSlotsRow();
+                SaveSlots.Enabled = _saveFeatures.Value = GUILayout.Toggle(_saveFeatures.Value, "存檔備註");
             }
 
             GUILayout.Space(8);
@@ -476,23 +466,6 @@ namespace LegendOfMortalMod
             DrawInfo();
             if (_minimized && Event.current.type == EventType.Repaint)
                 _minimizedHeight = GUILayoutUtility.GetLastRect().yMax + 30;
-        }
-
-        // 存檔備註與格數；格數下次打開讀檔或存檔頁時生效
-        private void DrawSaveSlotsRow()
-        {
-            GUILayout.BeginHorizontal();
-            SaveSlots.Enabled = _saveFeatures.Value = GUILayout.Toggle(
-                _saveFeatures.Value,
-                $"存檔備註與格數（{SaveSlots.Min}–{SaveSlots.Max}）",
-                GUILayout.Width(200)
-            );
-            GUI.enabled = SaveSlots.Enabled;
-            _saveSlotsInput = GUILayout.TextField(_saveSlotsInput, 2, GUILayout.Width(120));
-            GUI.enabled = true;
-            if (int.TryParse(_saveSlotsInput, out int count) && count >= SaveSlots.Min && count <= SaveSlots.Max)
-                SaveSlots.Count = _saveSlots.Value = count;
-            GUILayout.EndHorizontal();
         }
 
         // 戰鬥中或劇情中，基本頁下方用小字列出戰鬥結果與事件、本段劇情旗標，可捲動；最小化時固定高度，

@@ -6,41 +6,15 @@ using UnityEngine.UI;
 
 namespace LegendOfMortalMod.Features
 {
-    // 存檔備註與格數：讀檔、存檔頁的手動存檔格數（遊戲是 20 格），以及每一格的備註。
-    // 格子就是存檔檔名的號碼；調小、關掉或移除 mod 後，多出來的存檔只是不顯示，檔案還在。
+    // 存檔備註：讀檔、存檔頁每一格的備註。
     // 備註存在 SlotData（BepInEx\config），不寫進遊戲存檔；刪除存檔時一起刪掉
     internal static class SaveSlots
     {
-        public const int Min = 20,
-            Max = 99;
         private const string NoteName = "Note";
 
         // 太長會超出存檔格
         private const int NoteLength = 20;
         public static bool Enabled;
-        public static int Count = 40;
-        private static int Shown => Enabled ? Count : Min;
-
-        // 讀檔、存檔頁在 Awake 依 _slotCount 建格子
-        public static void Expand(MonoBehaviour panel) => Traverse.Create(panel).Field("_slotCount").SetValue(Shown);
-
-        // 頁面建好之後才改了格數或開關：打開時照新的格數重建
-        public static void Fit(MonoBehaviour panel)
-        {
-            Traverse t = Traverse.Create(panel);
-            if (t.Field("_slotCount").GetValue<int>() == Shown)
-                return;
-            try
-            {
-                t.Field("_slotCount").SetValue(Shown);
-                t.Method("CreateSlot").GetValue();
-                t.Method("SetButtonNavigation").GetValue();
-            }
-            catch (Exception ex)
-            {
-                Plugin.Log.LogWarning($"存檔格數：重建失敗 {ex.GetBaseException().Message}");
-            }
-        }
 
         // ---- 備註：LoadSlotPanel / SaveSlotPanel.Setup 之後 ----
 

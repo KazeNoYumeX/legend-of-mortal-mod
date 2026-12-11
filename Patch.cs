@@ -201,7 +201,7 @@ namespace LegendOfMortalMod
             OptionUnlock.BreakRowUpdated(__instance);
         }
 
-        // 存檔備註與格數，見 SaveSlots
+        // 存檔備註，見 SaveSlots
         [HarmonyPostfix]
         [HarmonyPatch(typeof(LoadSlotPanel), "Setup")]
         public static void LoadSlotSetup(LoadSlotPanel __instance)
@@ -222,34 +222,6 @@ namespace LegendOfMortalMod
         public static bool DeleteSlotKey()
         {
             return !SaveSlots.Editing;
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(LoadGamePanel), "Awake")]
-        public static void LoadPanelAwake(LoadGamePanel __instance)
-        {
-            SaveSlots.Expand(__instance);
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(SaveGamePanel), "Awake")]
-        public static void SavePanelAwake(SaveGamePanel __instance)
-        {
-            SaveSlots.Expand(__instance);
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(LoadGamePanel), "OnPanelOpen")]
-        public static void LoadPanelOpen(LoadGamePanel __instance)
-        {
-            SaveSlots.Fit(__instance);
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(typeof(SaveGamePanel), "OnPanelOpen")]
-        public static void SavePanelOpen(SaveGamePanel __instance)
-        {
-            SaveSlots.Fit(__instance);
         }
 
         // 在彈珠台的總分輸入框打字時，按鍵不要發射彈珠
