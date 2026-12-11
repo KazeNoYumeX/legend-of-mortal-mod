@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-12
+
 ### Added
 
 - 基本頁新增「顯示選項影響」：劇情選單的每個選項後面用小字括號寫出選了會改哪些數值、好感、物品和天賦，名稱和遊戲畫面上的一樣（增加綠、減少紅，劇情標記寫名稱和備註），遊戲依目前的值調整的標「約」，選了之後還要再經過判定才會發生的合在「可能：…」裡。只看選項當下這段劇情腳本，鎖住的選項不顯示
@@ -162,7 +164,8 @@
 
 - 第一版：遊戲中按 `F3` 開啟修改選單
 
-[Unreleased]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.5.0...v1.6.0

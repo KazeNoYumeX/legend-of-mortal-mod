@@ -15,7 +15,7 @@ An in-game cheat/debug menu for **Legend of Mortal (活俠傳)**, built as a Bep
 > To tell them apart: BepInEx 6 has `BepInEx.Unity.Mono.dll` in `BepInEx/core`; BepInEx 5 only has `BepInEx.dll`.
 
 > [!NOTE]
-> This version targets game version **1.0.6001.0** (shown at the bottom left of the title screen). On older game versions, save anywhere in a story and writing to the 回想 (backlog) do not work.
+> This version targets game version **1.0.6001.4** (shown at the bottom left of the title screen). On older game versions, save anywhere in a story and writing to the 回想 (backlog) do not work.
 
 - Download `legend-of-mortal-mod.zip` from [Releases](https://github.com/KazeNoYumeX/legend-of-mortal-mod/releases/latest). It includes BepInEx 6 be.697, already set to `Type = Camera`.
 - Extract `legend-of-mortal-mod.zip` into the game folder and overwrite existing files. If BepInEx 5 was installed before, first delete `BepInEx/core`, `winhttp.dll` and `doorstop_config.ini` from the game folder.

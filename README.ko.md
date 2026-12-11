@@ -16,7 +16,7 @@
 > 구별 방법: `BepInEx/core`에 `BepInEx.Unity.Mono.dll`이 있으면 6, `BepInEx.dll`만 있으면 5입니다.
 
 > [!NOTE]
-> 현재 버전은 게임 **1.0.6001.0**(타이틀 화면 왼쪽 아래에 표시)에 맞춰져 있습니다. 이전 버전의 게임에서는 「劇情中隨時存檔」(스토리 중 저장)와 회상 기록 기능이 작동하지 않습니다.
+> 현재 버전은 게임 **1.0.6001.4**(타이틀 화면 왼쪽 아래에 표시)에 맞춰져 있습니다. 이전 버전의 게임에서는 「劇情中隨時存檔」(스토리 중 저장)와 회상 기록 기능이 작동하지 않습니다.
 
 - [Releases](https://github.com/KazeNoYumeX/legend-of-mortal-mod/releases/latest)에서 `legend-of-mortal-mod.zip`을 다운로드합니다. BepInEx 6 be.697이 포함되어 있고 `Type = Camera`도 설정되어 있습니다.
 - `legend-of-mortal-mod.zip`을 게임 폴더에 압축 해제하고, 같은 이름의 파일은 덮어씁니다. 이전에 BepInEx 5를 설치했다면 먼저 게임 폴더의 `BepInEx/core`, `winhttp.dll`, `doorstop_config.ini`를 삭제하세요.

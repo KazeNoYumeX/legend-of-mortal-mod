@@ -10,7 +10,7 @@
 > 判斷方式：`BepInEx/core` 裡有 `BepInEx.Unity.Mono.dll` 是 6，只有 `BepInEx.dll` 是 5。
 
 > [!NOTE]
-> 目前版本對應遊戲 **1.0.6001.0**（版本號在主標題畫面左下角）。舊版遊戲上「劇情中隨時存檔」與寫進回想的功能無法使用。
+> 目前版本對應遊戲 **1.0.6001.4**（版本號在主標題畫面左下角）。舊版遊戲上「劇情中隨時存檔」與寫進回想的功能無法使用。
 
 - 從 [Releases](https://github.com/KazeNoYumeX/legend-of-mortal-mod/releases/latest) 下載 `legend-of-mortal-mod.zip`，內含 BepInEx 6 be.697，且已設定好 `Type = Camera`
 - 將 `legend-of-mortal-mod.zip` 解壓縮到遊戲目錄下，遇到同名檔案請選擇覆蓋（若已裝過 BepInEx 5，請先刪除遊戲目錄下的 `BepInEx/core`、`winhttp.dll`、`doorstop_config.ini`）
