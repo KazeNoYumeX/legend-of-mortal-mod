@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-30
+
 ### Fixed
 
 - 遊戲更新到 1.0.6001.5 後，「跳過本旬」會黑屏卡住：配合新版改動的任務檢查 API。遊戲 1.0.6001.4 以前的版本請用 1.9.0
@@ -168,7 +170,8 @@
 
 - 第一版：遊戲中按 `F3` 開啟修改選單
 
-[Unreleased]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.9.1...HEAD
+[1.9.1]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.9.0...v1.9.1
 [1.9.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.8.0...v1.9.0
 [1.8.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/KazeNoYumeX/legend-of-mortal-mod/compare/v1.6.0...v1.7.0

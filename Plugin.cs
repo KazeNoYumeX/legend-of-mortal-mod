@@ -17,7 +17,7 @@ using StorySave = LegendOfMortalMod.Features.StorySave;
 
 namespace LegendOfMortalMod
 {
-    [BepInPlugin("LegendOfMortalMod", "活俠傳修改選單", "1.9.0")]
+    [BepInPlugin("LegendOfMortalMod", "活俠傳修改選單", "1.9.1")]
     public class Plugin : BaseUnityPlugin
     {
         private bool _battleButtons;
